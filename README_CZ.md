@@ -40,7 +40,7 @@ Odstraň JAR ze složky `mods`. Původní slunce, měsíc a počasí se vrátí,
 - Den trvá, dokud je nad obzorem některé slunce. Dny a noci jsou proto různě dlouhé.
 - Zdánlivá velikost slunce ukazuje, jak je blízko.
 - Každé slunce má vlastní záři při východu a západu. Měsíc není.
-- Hodiny sledují hlavní slunce, senzor denního světla a hoření nestvůr skutečné světlo hvězd.
+- Hodiny sledují hlavní slunce, senzor denního světla a hoření nestvůr reagují na skutečné světlo hvězd.
 
 ## Klimatické éry
 
@@ -82,7 +82,7 @@ Bezpečný čas. Život jako ve vanille, v dálce lehký opar. Déšť rychle za
 ### Chaos
 Horké a mrazivé fáze se střídají po 45–90 sekundách, s varováním 10 sekund předem.
 - Horká fáze pálí i v noci. Mrazivá je hluboké zamrznutí.
-- **Gravitační anomálie:** vznášíš se ty i okolní tvorové, vypadneš z loďky nebo ze sedla a ze země stoupá hlína, písek, štěrk, sníh a seno. Plavce u hladiny anomálie vyzvedne z vody.
+- **Gravitační anomálie:** vznášíš se ty i okolní tvorové, vypadneš z loďky nebo ze sedla a ze země stoupá hlína, písek, štěrk, sníh a seno. Tvory u hladiny anomálie vyzvedne z vody.
 - V okolí hráčů udeří blesky a dochází k výbuchům.
 - Místo ghastů přilétají **phantomové**.
 
@@ -99,7 +99,7 @@ Horké a mrazivé fáze se střídají po 45–90 sekundách, s varováním 10 s
 | Potulný obchodník | Přichází jen ve stabilní éře. |
 | Nájezdy a hlídky | V hlubokém zamrznutí, žáru a chaosu nezačnou. |
 | Sněhulák | V horké éře a žáru taje. |
-| Kotlíky | Nechráněné zamrzají, rozmrzají a vyvařují se. |
+| Kotlíky | Nechráněné zamrzají, rozmrzají a vypařují se. |
 | Ice spikes | Led a sníh netají na vodu, sublimují. |
 | Blesk do písku | Udělá sklo. |
 | Mléko | Postihy z podnebí neléčí. |
