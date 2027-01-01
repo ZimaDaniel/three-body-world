@@ -12,7 +12,10 @@ Běžný denní cyklus ani měsíc tu nejsou. Tři hvězdy se přitahují podle 
 
 ## Ukázky ze hry
 
-Snímky jsou z anglické verze hry, mod je přeložený i do češtiny.
+![Denní obloha nad mořem se třemi slunci: žlutým, bílým a červeným](docs/screenshots/three-suns.png)
+*Tři slunce na obloze najednou: Alfa (žluté, nízko vlevo), Gamma (bílé, nahoře) a Beta (červené, vpravo; na denní obloze působí růžově).*
+
+Další snímky jsou z anglické verze hry, mod je přeložený i do češtiny.
 
 ![Noční jezero s nápisem Approaching: Hot Era](docs/screenshots/era-forecast.png)
 *Nová éra se ohlásí předem. V chatu se dozvíš, co od ní čekat.*

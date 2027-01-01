@@ -12,6 +12,9 @@ There is no ordinary day cycle and no moon. Three stars pull on each other under
 
 ## Screenshots
 
+![Daytime sky over the sea with three suns: yellow, white and red](docs/screenshots/three-suns.png)
+*Three suns in the sky at once: Alpha (yellow, low on the left), Gamma (white, at the top) and Beta (red, on the right; it looks pink against the daytime sky).*
+
 ![Night lake with the title Approaching: Hot Era](docs/screenshots/era-forecast.png)
 *A new era is announced in advance. The chat tells you what to expect.*
 
