@@ -10,6 +10,17 @@ There is no ordinary day cycle and no moon. Three stars pull on each other under
 
 > **Back up your world.** The climate changes terrain: ice and snow melt or vanish, water dries up, wood can catch fire.
 
+## Screenshots
+
+![Night lake with the title Approaching: Hot Era](docs/screenshots/era-forecast.png)
+*A new era is announced in advance. The chat tells you what to expect.*
+
+![Night lake in grey haze with the title Hot Era and the hint Leather cap and boots](docs/screenshots/hot-era.png)
+*The Hot Era has begun: haze moves in and the hint says what to wear.*
+
+![Night forest with burning trees and grass dried to dirt](docs/screenshots/firestorm-night.png)
+*Firestorm at night: trees are burning and the grass has dried to dirt.*
+
 ## Installation
 
 You need Minecraft Java Edition **1.21.11** and Java **21** (the official launcher brings its own Java).

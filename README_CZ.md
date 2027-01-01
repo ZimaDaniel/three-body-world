@@ -10,6 +10,19 @@ Běžný denní cyklus ani měsíc tu nejsou. Tři hvězdy se přitahují podle 
 
 > **Zálohuj si svět.** Podnebí mění krajinu: led a sníh tají nebo mizí, voda vysychá, dřevo může shořet.
 
+## Ukázky ze hry
+
+Snímky jsou z anglické verze hry, mod je přeložený i do češtiny.
+
+![Noční jezero s nápisem Approaching: Hot Era](docs/screenshots/era-forecast.png)
+*Nová éra se ohlásí předem. V chatu se dozvíš, co od ní čekat.*
+
+![Noční jezero v šedém oparu s nápisem Hot Era a radou Leather cap and boots](docs/screenshots/hot-era.png)
+*Nastala horká éra: krajinu zahalí opar a nápověda poradí, co si obléknout.*
+
+![Noční les s hořícími stromy a trávou vyschlou na hlínu](docs/screenshots/firestorm-night.png)
+*Spalující žár v noci: stromy hoří a tráva vyschla na hlínu.*
+
 ## Instalace
 
 Potřebuješ Minecraft Java Edition **1.21.11** a Javu **21** (oficiální launcher má vlastní).
