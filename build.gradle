@@ -1,0 +1,68 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+jar {
+    manifest {
+        attributes(
+                "Implementation-Title": "ThreeBodyWorld",
+                "Implementation-Version": project.version
+        )
+    }
+    from("LICENSE")
+}
+
+tasks.named("jar", Jar).configure {
+    archiveBaseName.set(project.archives_base_name)
+    archiveVersion.set(project.version.toString())
+    archiveClassifier.set("dev")
+}
+
+tasks.named("remapJar").configure {
+    archiveBaseName.set(project.archives_base_name)
+    archiveVersion.set(project.version.toString())
+    archiveClassifier.set("")
+}
+
+repositories {}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    annotationProcessor "net.fabricmc:sponge-mixin:0.16.5+mixin.0.8.7"
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching(["fabric.mod.json", "threebodyworld-build.properties"]) {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = "threebodyworld.refmap.json"
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "threebodyworld",
+  "version": "${version}",
+  "name": "Three Body World",
+  "description": "A survival world governed by three gravitationally interacting suns and unstable climate eras.",
+  "authors": [
+    "Daniel Zima"
+  ],
+  "contact": {
+    "homepage": "https://www.labros.cz"
+  },
+  "icon": "assets/threebodyworld/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cz.labros.threebody.ThreeBodyWorld"
+    ],
+    "client": [
+      "cz.labros.threebody.ThreeBodyWorldClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "threebodyworld.mixins.json"
+  ]
+}

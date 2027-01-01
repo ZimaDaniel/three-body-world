@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "package": "cz.labros.threebody.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SkyRenderingMixin",
+    "ClientWorldEnvironmentAttributeMixin",
+    "WeatherRenderingPrecipitationMixin",
+    "AtmosphericFogModifierMixin",
+    "WeatherSnowDensityMixin",
+    "BlockColorsHeatMixin",
+    "FallingBlockEntityChaosFloatMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "threebodyworld.refmap.json",
+  "mixins": [
+    "WorldEnvironmentAttributeMixin",
+    "DaylightDetectorMixin",
+    "CropBlockClimateMixin",
+    "StemBlockClimateMixin",
+    "WorldPrecipitationMixin",
+    "SnowBlockClimatePersistenceMixin",
+    "CactusBlockHeatGrowthMixin",
+    "SugarCaneBlockHeatGrowthMixin",
+    "FireBlockColdMixin",
+    "AnimalClimateMixin",
+    "AbstractHorseClimateMixin",
+    "ChickenClimateMixin",
+    "ClimateMobDropMixin",
+    "WanderingTraderClimateMixin",
+    "ClimateMobGroundMixin",
+    "MilkClimateMixin",
+    "PlantClimateGrowthMixin",
+    "BoneMealClimateMixin",
+    "SleepNoSkipMixin",
+    "RaidClimateMixin",
+    "FishingClimateMixin",
+    "PhantomDaylightMixin"
+  ]
+}
