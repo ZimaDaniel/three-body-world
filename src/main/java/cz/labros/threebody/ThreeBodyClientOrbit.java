@@ -20,6 +20,10 @@ public final class ThreeBodyClientOrbit {
     private static volatile ChaosPhase chaosPhase = ChaosPhase.NONE;
     private static volatile ClimateEra climateMechanics = ClimateEra.STABLE;
     private static volatile boolean snowLingering = false;
+    /** Without falling rain strength for this long, new weather has begun. */
+    private static final int SNOW_LINGER_TICKS = 40;
+    private static float lastRainGradient = 0.0F;
+    private static int steadyRainTicks = 0;
     private static float climateFogBlend = 0.0F;
     private static float deepFreezeFogBlend = 0.0F;
     private static float heatFogBlend = 0.0F;
@@ -59,6 +63,8 @@ public final class ThreeBodyClientOrbit {
         chaosPhase = ChaosPhase.NONE;
         climateMechanics = ClimateEra.STABLE;
         snowLingering = false;
+        lastRainGradient = 0.0F;
+        steadyRainTicks = 0;
         climateFogBlend = 0.0F;
         deepFreezeFogBlend = 0.0F;
         heatFogBlend = 0.0F;
@@ -181,14 +187,22 @@ public final class ThreeBodyClientOrbit {
         return chaosPhase;
     }
 
-    /** Keeps precipitation snow-shaped until the client-side rain gradient drains. */
+    /**
+     * Keeps precipitation snow-shaped while the client-side rain gradient drains.
+     * If it does not drain, a storm follows the cold directly and has to be rain.
+     */
     public static void updatePrecipitation(float rainGradient) {
         ClimateEra mechanics = climateMechanics;
         if (mechanics == ClimateEra.DEEP_FREEZE || mechanics == ClimateEra.COLD) {
             snowLingering = true;
-        } else if (rainGradient <= 0.01F) {
-            snowLingering = false;
+            steadyRainTicks = 0;
+        } else if (snowLingering) {
+            steadyRainTicks = rainGradient < lastRainGradient ? 0 : steadyRainTicks + 1;
+            if (rainGradient <= 0.01F || steadyRainTicks >= SNOW_LINGER_TICKS) {
+                snowLingering = false;
+            }
         }
+        lastRainGradient = rainGradient;
     }
 
     public static boolean precipitationAsSnow() {

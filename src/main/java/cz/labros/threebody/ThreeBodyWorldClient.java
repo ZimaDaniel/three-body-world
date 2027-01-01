@@ -30,7 +30,9 @@ public final class ThreeBodyWorldClient implements ClientModInitializer {
                 return;
             }
 
-            ThreeBodyClientOrbit.updatePrecipitation(client.world.getRainGradient(1.0F));
+            if (!client.isPaused()) {
+                ThreeBodyClientOrbit.updatePrecipitation(client.world.getRainGradient(1.0F));
+            }
 
             ClimateEra currentEra = ThreeBodyClientOrbit.climateEra();
             ClimateEra mechanics = ThreeBodyClientOrbit.climateMechanics();

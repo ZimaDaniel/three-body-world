@@ -6,7 +6,7 @@
 
 **A Fabric survival mod where three suns on chaotic orbits rule your world.**
 
-Minecraft Java **1.21.11** · Fabric Loader **0.18.1+** · Fabric API · Java **21** · version **1.0.0**
+Minecraft Java **1.21.11** · Fabric Loader **0.18.1+** · Fabric API · Java **21** · version **1.1.0**
 
 There is no ordinary day cycle and no moon. Three stars pull on each other under real-time three-body gravity. Where they are decides when it is light, and how far away they are decides whether you farm in peace, freeze, or burn.
 
@@ -24,7 +24,7 @@ There is no ordinary day cycle and no moon. Three stars pull on each other under
 *The Hot Era has begun: haze moves in and the hint says what to wear.*
 
 ![Night forest with burning trees and grass dried to dirt](docs/screenshots/firestorm-night.png)
-*Firestorm at night: trees are burning and the grass has dried to dirt.*
+*Firestorm after dark: the last fires burn out and the grass has dried to dirt.*
 
 ## Installation
 
@@ -34,7 +34,7 @@ You need Minecraft Java Edition **1.21.11** and Java **21** (the official launch
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) **0.18.1 or newer** for Minecraft 1.21.11.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.11) for 1.21.11. The mod is built against 0.141.4+1.21.11.
-3. Download `three-body-world-1.0.0.jar` from [Releases](https://github.com/ZimaDaniel/three-body-world/releases). Do not take the `-sources` file, it is not a playable mod.
+3. Download `three-body-world-1.1.0.jar` from [Releases](https://github.com/ZimaDaniel/three-body-world/releases). Do not take the `-sources` file, it is not a playable mod.
 4. Put both JAR files into the `mods` folder:
    - Windows: `%appdata%\.minecraft\mods`
    - macOS: `~/Library/Application Support/minecraft/mods`
@@ -63,7 +63,7 @@ Remove the JAR from `mods`. The vanilla sun, moon and weather return, but terrai
 The combined radiation of all three suns (even below the horizon) sets the era. The planet reacts slowly, and a warning appears about 30–60 seconds before a change. A forecast era may still never arrive.
 
 ### Stable
-The safe time. Vanilla-like life, a light haze in the distance. Rain quickly turns bare dirt back into grass. After great heat, **a thunderstorm** arrives.
+The safe time. Vanilla-like life, a light haze in the distance. Rain quickly turns bare dirt back into grass. After great heat, **a thunderstorm** arrives and plants new saplings where trees are missing. Rain also falls in savannas; only deserts and badlands stay dry. Saplings under the open sky grow three times as fast.
 
 ### Cold
 - Snow instead of rain, water slowly freezes, a thin snow cover builds up.
@@ -87,8 +87,8 @@ The safe time. Vanilla-like life, a light haze in the distance. Rain quickly tur
 
 ### Firestorm
 - Direct daylight sets you on fire after a few seconds. Fire Resistance helps; so does any solid roof. **Glass does not.**
-- Shallow water scalds, deeper water is a refuge. Placed water evaporates under the open sky.
-- Grass dries to dirt, trees and wooden builds can ignite. A bed protects its surroundings.
+- Shallow water scalds, deeper water is a refuge. Placed water evaporates under the open sky, and streams fed by a single source dry up.
+- Grass dries to dirt, trees and wooden builds can ignite in direct sunlight. At night exposed fires go out. Logs left without support fall. A bed protects its surroundings.
 - Some exposed stone turns to magma and enclosed sand to lava (reverted afterwards; scooped lava is not replaced).
 - Creepers explode one after another, and TNT with little cover ignites.
 - Magma cubes, rare blazes and very rare ghasts appear; they drop nothing.
@@ -99,7 +99,7 @@ The safe time. Vanilla-like life, a light haze in the distance. Rain quickly tur
 Hot and cold phases alternate every 45–90 seconds, with a 10-second warning.
 - The hot phase burns even at night. The cold phase is a deep freeze.
 - **Gravity anomalies:** you and nearby creatures float, you are thrown off boats and mounts, and dirt, sand, gravel, snow and hay rise from the ground. Swimmers near the surface are lifted out of the water.
-- Lightning strikes and explosions around players.
+- Lightning strikes and explosions around players. Explosions stay at least 12 blocks away from water and ice.
 - **Phantoms** take the place of ghasts.
 
 ## Survival rules

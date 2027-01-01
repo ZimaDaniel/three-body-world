@@ -25,6 +25,9 @@ public final class SunLight {
     /** Normalized irradiance required before exposed monsters can burn. */
     public static final float MONSTER_BURN_THRESHOLD = 0.60F;
 
+    /** From this light on the stars scorch: FIRESTORM fires need at least as much. */
+    private static final float DIRECT_SUN_THRESHOLD = 0.30F;
+
     private static final Map<World, Float> SERVER_LIGHT_BY_WORLD =
             new WeakHashMap<>();
 
@@ -97,6 +100,11 @@ public final class SunLight {
             Float value = SERVER_LIGHT_BY_WORLD.get(world);
             return value == null ? Float.NaN : value;
         }
+    }
+
+    /** False at night, in twilight and before the first light value is known. */
+    public static boolean isDirectSun(World world) {
+        return get(world) >= DIRECT_SUN_THRESHOLD;
     }
 
     /**

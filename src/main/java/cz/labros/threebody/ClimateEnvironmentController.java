@@ -17,6 +17,7 @@ import net.minecraft.block.LeveledCauldronBlock;
 import net.minecraft.block.CropBlock;
 import net.minecraft.block.SnowBlock;
 import net.minecraft.block.SnowyBlock;
+import net.minecraft.fluid.FluidState;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.registry.tag.BiomeTags;
@@ -64,6 +65,12 @@ public final class ClimateEnvironmentController {
     private static final int CROP_COLUMN_SCAN_DEPTH = 32;
     private static final int MAX_EVAPORATION_POOL = 64;
     private static final int MAX_POOL_SEARCHES_PER_TICK = 4;
+    /** FIRESTORM: sampled running water per search for its source block. */
+    private static final int SPRING_ONE_IN = 4;
+    private static final int MAX_SPRING_SEARCHES_PER_TICK = 8;
+    private static final int MAX_SPRING_DISTANCE = 32;
+    /** Widest gap in a water surface that STABLE closes again. */
+    private static final int MAX_SURFACE_GAP = 48;
     private static final int FIRESTORM_MAX_NEW_FIRES_PER_SECOND = 2;
     private static final int FIRESTORM_BED_PROTECTION_RADIUS = 16;
     // The surface sampler examines only a bounded number of columns per second.
@@ -102,15 +109,16 @@ public final class ClimateEnvironmentController {
             resetFireBudget();
         }
 
+        // Great heat is followed by a storm, after FIRESTORM even if a cold era, a
+        // cold CHAOS phase or a server restart came in between.
+        boolean startStorm = era == ClimateEra.STABLE
+                && (activeEra == ClimateEra.HEAT || ClimateStorm.isDue(world));
         if (activeEra != era) {
             if (!isSnowEra(era) && isSnowEra(activeEra)) {
                 clearWeather(world);
             }
-            // Great heat is followed by a storm.
-            if (era == ClimateEra.STABLE
-                    && (activeEra == ClimateEra.HEAT || activeEra == ClimateEra.FIRESTORM)) {
-                int duration = STORM_MIN_TICKS + world.getRandom().nextInt(STORM_MIN_TICKS);
-                world.setWeather(0, duration, true, true);
+            if (era == ClimateEra.FIRESTORM) {
+                ClimateStorm.setDue(world, true);
             }
             if (era != ClimateEra.FIRESTORM) {
                 resetFireBudget();
@@ -119,6 +127,11 @@ public final class ClimateEnvironmentController {
             LARGE_POOL_CACHE.clear();
             // A new era starts thawing next to the players again.
             SWEEP_POSITIONS.clear();
+        }
+        if (startStorm) {
+            ClimateStorm.setDue(world, false);
+            int duration = STORM_MIN_TICKS + world.getRandom().nextInt(STORM_MIN_TICKS);
+            world.setWeather(0, duration, true, true);
         }
 
         if (era == ClimateEra.FIRESTORM) {
@@ -704,6 +717,7 @@ public final class ClimateEnvironmentController {
 
         if (era == ClimateEra.STABLE) {
             ClimateSoil.recover(world, surface, random);
+            ForestRegrowth.tryPlant(world, surface, random);
             return;
         }
 
@@ -794,6 +808,7 @@ public final class ClimateEnvironmentController {
     /**
      * Starts rare, server-authoritative FIRESTORM fires on exposed natural
      * vegetation and, much less often, on exposed wood or wool structures.
+     * They need direct sunlight, so none start at night, not even in CHAOS.
      * Only the initial fire placement is budgeted; vanilla fire spread remains
      * unchanged and is intentionally outside this limit.
      */
@@ -803,7 +818,8 @@ public final class ClimateEnvironmentController {
             BlockState surfaceState,
             Random random
     ) {
-        if (newFiresThisWindow >= FIRESTORM_MAX_NEW_FIRES_PER_SECOND) {
+        if (newFiresThisWindow >= FIRESTORM_MAX_NEW_FIRES_PER_SECOND
+                || !SunLight.isDirectSun(world)) {
             return;
         }
 
@@ -950,7 +966,16 @@ public final class ClimateEnvironmentController {
             Random random,
             long serverTick
     ) {
+        if (era == ClimateEra.STABLE) {
+            closeSurfaceGap(world, pos, state, serverTick);
+            return;
+        }
         if (era == ClimateEra.HEAT || era == ClimateEra.FIRESTORM) {
+            if (era == ClimateEra.FIRESTORM
+                    && random.nextInt(SPRING_ONE_IN) == 0
+                    && trySublimateSpring(world, pos, serverTick)) {
+                return;
+            }
             if (random.nextInt(16) == 0) {
                 tryEvaporatePool(world, pos, era, serverTick);
             }
@@ -973,6 +998,129 @@ public final class ClimateEnvironmentController {
         if (random.nextInt(freezeChance) == 0) {
             world.setBlockState(pos, Blocks.ICE.getDefaultState(), Block.NOTIFY_ALL);
         }
+    }
+
+    /**
+     * FIRESTORM: a single source block that feeds running water vanishes and the
+     * stream dries up by itself. Sources next to other still water or ice stay.
+     */
+    private static boolean trySublimateSpring(
+            ServerWorld world, BlockPos start, long serverTick) {
+        if (springSearchTick != serverTick) {
+            springSearchTick = serverTick;
+            springSearches = 0;
+        }
+        if (!world.getFluidState(start).isStill()
+                && ++springSearches > MAX_SPRING_SEARCHES_PER_TICK) {
+            return false;
+        }
+        BlockPos source = findSpring(world, start);
+        if (source == null) {
+            return false;
+        }
+
+        boolean exposed = world.isSkyVisible(source.up());
+        for (Direction direction : Direction.values()) {
+            BlockPos next = source.offset(direction);
+            if (!world.isChunkLoaded(next.getX() >> 4, next.getZ() >> 4)) {
+                return false;
+            }
+            BlockState neighbor = world.getBlockState(next);
+            FluidState fluid = neighbor.getFluidState();
+            if (isIceBlock(neighbor) || (fluid.isIn(FluidTags.WATER) && fluid.isStill())) {
+                return false;
+            }
+            // Springs in a cliff are open only to the side.
+            exposed |= direction.getAxis().isHorizontal() && world.isSkyVisible(next.up());
+        }
+        if (!exposed || nearFarmland(world, source)) {
+            return false;
+        }
+        return world.setBlockState(source, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
+    }
+
+    /** Follows running water upstream; null if no source block is reached. */
+    private static BlockPos findSpring(ServerWorld world, BlockPos start) {
+        BlockPos pos = start.toImmutable();
+        for (int step = 0; step <= MAX_SPRING_DISTANCE; step++) {
+            BlockState state = world.getBlockState(pos);
+            if (!state.isOf(Blocks.WATER)) {
+                return null;
+            }
+            FluidState fluid = state.getFluidState();
+            if (fluid.isStill()) {
+                return pos;
+            }
+            if (world.getFluidState(pos.up()).isIn(FluidTags.WATER)) {
+                pos = pos.up();
+                continue;
+            }
+            BlockPos upstream = null;
+            int highest = fluid.getLevel();
+            for (Direction direction : Direction.Type.HORIZONTAL) {
+                BlockPos next = pos.offset(direction);
+                if (!world.isChunkLoaded(next.getX() >> 4, next.getZ() >> 4)) {
+                    return null;
+                }
+                FluidState nextFluid = world.getFluidState(next);
+                if (nextFluid.isIn(FluidTags.WATER) && nextFluid.getLevel() > highest) {
+                    highest = nextFluid.getLevel();
+                    upstream = next;
+                }
+            }
+            if (upstream == null) {
+                return null;
+            }
+            pos = upstream;
+        }
+        return null;
+    }
+
+    /**
+     * Running water never closes a straight gap in the top layer of a lake by
+     * itself. STABLE refills one row between two opposite shores of still water;
+     * from there vanilla water closes the rest.
+     */
+    private static void closeSurfaceGap(
+            ServerWorld world, BlockPos start, BlockState state, long serverTick) {
+        if (state.getFluidState().isStill() || !hasBlockBudget(serverTick)) {
+            return;
+        }
+        for (Direction direction : new Direction[]{Direction.EAST, Direction.SOUTH}) {
+            List<BlockPos> gap = new ArrayList<>();
+            if (collectGap(world, start, direction, gap)
+                    && collectGap(world, start.offset(direction.getOpposite()),
+                    direction.getOpposite(), gap)) {
+                for (BlockPos pos : gap) {
+                    world.setBlockState(pos, Blocks.WATER.getDefaultState(), Block.NOTIFY_ALL);
+                }
+                blockBudget -= gap.size();
+                return;
+            }
+        }
+    }
+
+    /** Collects the gap up to still water on the same level; false if there is none. */
+    private static boolean collectGap(
+            ServerWorld world, BlockPos start, Direction direction, List<BlockPos> gap) {
+        BlockPos pos = start.toImmutable();
+        while (gap.size() <= MAX_SURFACE_GAP) {
+            if (!world.isChunkLoaded(pos.getX() >> 4, pos.getZ() >> 4)) {
+                return false;
+            }
+            BlockState state = world.getBlockState(pos);
+            boolean water = state.isOf(Blocks.WATER);
+            if (water && state.getFluidState().isStill()) {
+                return true;
+            }
+            FluidState below = world.getFluidState(pos.down());
+            if (!(water || state.isAir()) || !below.isIn(FluidTags.WATER) || !below.isStill()) {
+                return false;
+            }
+            gap.add(pos);
+            pos = pos.offset(direction);
+        }
+        return false;
     }
 
     private static void tryEvaporatePool(
@@ -1035,8 +1183,18 @@ public final class ClimateEnvironmentController {
 
     private static long poolSearchTick = Long.MIN_VALUE;
     private static int poolSearches;
+    private static long springSearchTick = Long.MIN_VALUE;
+    private static int springSearches;
 
-    private static boolean nearFarmland(ServerWorld world, BlockPos pos) {
+    /** Unloaded terrain counts as farmland, so no chunk is loaded for the check. */
+    static boolean nearFarmland(ServerWorld world, BlockPos pos) {
+        for (int x = (pos.getX() - 4) >> 4; x <= (pos.getX() + 4) >> 4; x++) {
+            for (int z = (pos.getZ() - 4) >> 4; z <= (pos.getZ() + 4) >> 4; z++) {
+                if (!world.isChunkLoaded(x, z)) {
+                    return true;
+                }
+            }
+        }
         for (BlockPos candidate : BlockPos.iterate(
                 pos.add(-4, -1, -4), pos.add(4, 0, 4))) {
             if (world.getBlockState(candidate).isOf(Blocks.FARMLAND)) {
@@ -1062,19 +1220,33 @@ public final class ClimateEnvironmentController {
     }
 
     private static void thawIce(ServerWorld world, BlockPos pos, Block block, Random random) {
-        boolean contained = !world.getBlockState(pos.down()).isAir();
+        BlockState below = world.getBlockState(pos.down());
+        boolean contained = !below.isAir();
+        int waterSides = 0;
         for (Direction dir : Direction.Type.HORIZONTAL) {
             BlockPos next = pos.offset(dir);
             if (!world.isChunkLoaded(next.getX() >> 4, next.getZ() >> 4)) {
                 return;
             }
-            contained &= !world.getFluidState(next).isEmpty()
-                    || world.getBlockState(next).isSideSolidFullSquare(world, next, dir.getOpposite());
+            BlockState neighbor = world.getBlockState(next);
+            contained &= !neighbor.getFluidState().isEmpty()
+                    || neighbor.isSideSolidFullSquare(world, next, dir.getOpposite());
+            if (neighbor.isOf(Blocks.ICE) || neighbor.isOf(Blocks.FROSTED_ICE)
+                    || (neighbor.getFluidState().isIn(FluidTags.WATER)
+                    && neighbor.getFluidState().isStill())) {
+                waterSides++;
+            }
         }
+        // The surface of a lake always melts back to water. Otherwise a single
+        // open spot would spread: every block turned to air uncovers the next one.
+        boolean lake = (below.getFluidState().isIn(FluidTags.WATER)
+                && below.getFluidState().isStill())
+                || (waterSides >= 2 && !isIceBlock(below)
+                && below.isSideSolidFullSquare(world, pos.down(), Direction.UP));
         boolean ordinary = block == Blocks.ICE || block == Blocks.FROSTED_ICE;
-        // Restore ordinary ice only when its surrounding water volume is contained.
-        // Shallow one-block water is valid; exposed packed ice remains sublimated.
-        boolean melt = ordinary && contained;
+        // Other ordinary ice becomes water only where it cannot run out. Exposed
+        // packed ice remains sublimated.
+        boolean melt = ordinary && (lake || contained);
 
         world.setBlockState(pos,
                 (melt ? Blocks.WATER : Blocks.AIR).getDefaultState(), Block.NOTIFY_ALL);
@@ -1197,6 +1369,7 @@ public final class ClimateEnvironmentController {
         SWEEP_POSITIONS.clear();
         LARGE_POOL_CACHE.clear();
         poolSearchTick = Long.MIN_VALUE;
+        springSearchTick = Long.MIN_VALUE;
         resetFireBudget();
     }
 

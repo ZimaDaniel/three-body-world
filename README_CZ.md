@@ -6,7 +6,7 @@
 
 **Fabric mod pro přežití, ve kterém světu vládnou tři slunce na chaotických drahách.**
 
-Minecraft Java **1.21.11** · Fabric Loader **0.18.1+** · Fabric API · Java **21** · verze **1.0.0**
+Minecraft Java **1.21.11** · Fabric Loader **0.18.1+** · Fabric API · Java **21** · verze **1.1.0**
 
 Běžný denní cyklus ani měsíc tu nejsou. Tři hvězdy se přitahují podle gravitace tří těles. Jejich poloha rozhoduje, kdy je světlo, a jejich vzdálenost, zda budeš v klidu hospodařit, mrznout, nebo hořet.
 
@@ -26,7 +26,7 @@ Další snímky jsou z anglické verze hry, mod je přeložený i do češtiny.
 *Nastala horká éra: krajinu zahalí opar a nápověda poradí, co si obléknout.*
 
 ![Noční les s hořícími stromy a trávou vyschlou na hlínu](docs/screenshots/firestorm-night.png)
-*Spalující žár v noci: stromy hoří a tráva vyschla na hlínu.*
+*Spalující žár po setmění: poslední požáry dohasínají a tráva vyschla na hlínu.*
 
 ## Instalace
 
@@ -36,7 +36,7 @@ Potřebuješ Minecraft Java Edition **1.21.11** a Javu **21** (oficiální launc
 
 1. Nainstaluj [Fabric Loader](https://fabricmc.net/use/installer/) **0.18.1 nebo novější** pro Minecraft 1.21.11.
 2. Stáhni [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.11) pro verzi 1.21.11. Mod je sestavený proti 0.141.4+1.21.11.
-3. Stáhni `three-body-world-1.0.0.jar` ze stránky [Releases](https://github.com/ZimaDaniel/three-body-world/releases). Soubor `-sources` nestahuj, není to hratelný mod.
+3. Stáhni `three-body-world-1.1.0.jar` ze stránky [Releases](https://github.com/ZimaDaniel/three-body-world/releases). Soubor `-sources` nestahuj, není to hratelný mod.
 4. Oba soubory JAR vlož do složky `mods`:
    - Windows: `%appdata%\.minecraft\mods`
    - macOS: `~/Library/Application Support/minecraft/mods`
@@ -65,7 +65,7 @@ Odstraň JAR ze složky `mods`. Původní slunce, měsíc a počasí se vrátí,
 O éře rozhoduje součet záření všech tří sluncí (i pod obzorem). Planeta reaguje pomalu a změnu ohlásí asi 30–60 sekund předem. Ohlášená éra přesto nemusí přijít.
 
 ### Stabilní
-Bezpečný čas. Život jako ve vanille, v dálce lehký opar. Déšť rychle zatravní holou hlínu. Po velkém horku přijde **bouřka**.
+Bezpečný čas. Život jako ve vanille, v dálce lehký opar. Déšť rychle zatravní holou hlínu. Po velkém horku přijde **bouřka** a tam, kde chybí stromy, vysází nové sazenice. Prší i v savaně, suché zůstávají jen pouště a mesa. Sazenice pod širým nebem rostou třikrát rychleji.
 
 ### Chladná
 - Místo deště sníh, voda pomalu zamrzá, vzniká tenká sněhová pokrývka.
@@ -89,8 +89,8 @@ Bezpečný čas. Život jako ve vanille, v dálce lehký opar. Déšť rychle za
 
 ### Spalující žár
 - Přímé denní slunce tě po pár sekundách zapálí. Pomůže odolnost vůči ohni nebo pevný strop. **Sklo nechrání.**
-- Mělká voda pálí, hlubší chrání. Vylitá voda se pod širým nebem vypaří.
-- Tráva schne na hlínu, stromy a dřevěné stavby mohou vzplanout. Postel chrání své okolí.
+- Mělká voda pálí, hlubší chrání. Vylitá voda se pod širým nebem vypaří a potoky z jediného zdroje vyschnou.
+- Tráva schne na hlínu, stromy a dřevěné stavby mohou na přímém slunci vzplanout. V noci nechráněný oheň zhasne. Kmeny bez opory spadnou. Postel chrání své okolí.
 - Část kamene se mění v magmu a uzavřený písek v lávu (potom se vrátí; nabraná láva se neobnoví).
 - Creepeři vybuchují jeden po druhém a slabě krytý TNT se zapálí.
 - Objevují se magma cube, vzácně blaze a velmi vzácně ghast; nic z nich nepadá.
@@ -101,7 +101,7 @@ Bezpečný čas. Život jako ve vanille, v dálce lehký opar. Déšť rychle za
 Horké a mrazivé fáze se střídají po 45–90 sekundách, s varováním 10 sekund předem.
 - Horká fáze pálí i v noci. Mrazivá je hluboké zamrznutí.
 - **Gravitační anomálie:** vznášíš se ty i okolní tvorové, vypadneš z loďky nebo ze sedla a ze země stoupá hlína, písek, štěrk, sníh a seno. Tvory u hladiny anomálie vyzvedne z vody.
-- V okolí hráčů udeří blesky a dochází k výbuchům.
+- V okolí hráčů udeří blesky a dochází k výbuchům. Výbuchy jsou vždy aspoň 12 bloků od vody a ledu.
 - Místo ghastů přilétají **phantomové**.
 
 ## Pravidla přežití

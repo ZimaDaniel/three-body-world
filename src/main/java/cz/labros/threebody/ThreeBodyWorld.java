@@ -401,6 +401,8 @@ public final class ThreeBodyWorld implements ModInitializer {
                     server.getPlayerManager().getViewDistance()
             );
 
+            BurntTreeController.tick(overworld, tickCounter);
+
             ClimateMobController.tick(
                     overworld,
                     server.getPlayerManager().getPlayerList(),
@@ -622,6 +624,7 @@ public final class ThreeBodyWorld implements ModInitializer {
 
     private void resetRuntimeState() {
         ChaosFloatingBlockController.clear();
+        BurntTreeController.clear();
         CreeperHeatController.reset();
         ClimateEffects.reset();
         ClimateEnvironmentController.reset();

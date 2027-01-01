@@ -25,7 +25,7 @@ public final class ChaosDisasterController {
     private static final int EXPLOSION_MIN_DISTANCE = 16;
     // No water or ice this close to a target; lightning also places fire.
     private static final int LIGHTNING_WATER_CLEARANCE = 4;
-    private static final int EXPLOSION_WATER_CLEARANCE = 6;
+    private static final int EXPLOSION_WATER_CLEARANCE = 12;
 
     /** Spares water, ice and every block next to them. */
     private static final ExplosionBehavior SPARE_WATER_AND_ICE = new ExplosionBehavior() {
@@ -88,7 +88,9 @@ public final class ChaosDisasterController {
     private static void explode(ServerWorld world, ServerPlayerEntity player) {
         BlockPos pos = findTarget(
                 world, player, EXPLOSION_MIN_DISTANCE, EXPLOSION_WATER_CLEARANCE);
-        if (pos == null) {
+        // findTarget() looks down from the surface; look up the slopes too.
+        if (pos == null || ClimateTerrain.hasWaterOrIceNearby(
+                world, pos.up(EXPLOSION_WATER_CLEARANCE), EXPLOSION_WATER_CLEARANCE)) {
             return;
         }
         // MOB source: the mobGriefing game rule can turn block damage off.
