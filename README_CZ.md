@@ -1,3 +1,5 @@
+![Three Body World: tři slunce na drahách nad kostičkovým mořem](docs/banner.jpg)
+
 # Three Body World
 
 [English](README.md) · [Seznam změn](CHANGELOG.md)

@@ -1,3 +1,5 @@
+![Three Body World: three suns on their orbits above a blocky sea](docs/banner.jpg)
+
 # Three Body World
 
 [Česky](README_CZ.md) · [Changelog](CHANGELOG.md)
