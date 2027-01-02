@@ -176,6 +176,5 @@ JAR modu vznikne v `build/libs/three-body-world-<verze>.jar`. Verzi určuje `mod
 
 Založ [issue](https://github.com/ZimaDaniel/three-body-world/issues) a přilož `logs/latest.log` nebo crash report, verze Fabric Loaderu a Fabric API a seznam ostatních modů.
 
-## Autor
 
-**Daniel Zima** · [www.labros.cz](https://www.labros.cz) · [licence MIT](LICENSE) · © 2027
+· [licence MIT](LICENSE) · © 2027
