@@ -174,6 +174,5 @@ The mod JAR is written to `build/libs/three-body-world-<version>.jar`. The versi
 
 Open an [issue](https://github.com/ZimaDaniel/three-body-world/issues) and attach `logs/latest.log` or the crash report, your Fabric Loader and Fabric API versions, and the list of other mods.
 
-## Credits
 
-· [www.labros.cz](https://www.labros.cz) · [MIT License](LICENSE) · © 2027
+· [MIT License](LICENSE) · © 2027
