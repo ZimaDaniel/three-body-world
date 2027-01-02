@@ -176,4 +176,4 @@ Open an [issue](https://github.com/ZimaDaniel/three-body-world/issues) and attac
 
 ## Credits
 
-Created by **Daniel Zima** · [www.labros.cz](https://www.labros.cz) · [MIT License](LICENSE) · © 2027
+· [www.labros.cz](https://www.labros.cz) · [MIT License](LICENSE) · © 2027
